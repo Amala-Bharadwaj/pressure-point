@@ -1,0 +1,25 @@
+{
+  "name": "pressure-point",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Drop in a spreadsheet model and see which assumptions move the answer.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "samples": "python scripts/make_samples.py"
+  },
+  "dependencies": {
+    "hyperformula": "^3.5.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
