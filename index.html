@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Drop in a spreadsheet model and see which assumptions actually move the answer. Runs entirely in your browser." />
+    <link rel="icon" type="image/svg+xml" href="/pressure-point/favicon.svg" />
+    <title>Pressure Point</title>
+    <script type="module" crossorigin src="/pressure-point/assets/index-BvbUlC6B.js"></script>
+    <link rel="stylesheet" crossorigin href="/pressure-point/assets/index-CY9heCsn.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <img src="/pressure-point/favicon.svg" alt="" width="28" height="28" />
+        <h1>Pressure Point</h1>
+      </div>
+      <p class="lede">
+        Drop in a spreadsheet model, pick the number you care about, and see which assumptions actually move it,
+        including numbers typed inside formulas that nobody listed as assumptions.
+      </p>
+      <p class="privacy">Runs entirely in your browser. Your file never leaves this page.</p>
+    </header>
+
+    <section class="toolbar" aria-label="Choose a model">
+      <div class="field">
+        <span class="field-label">Try a sample</span>
+        <div class="segmented" id="samples" role="group" aria-label="Sample models"></div>
+      </div>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file" accept=".xlsx,.xlsm,.xls" />
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span><strong>Drop your own .xlsx</strong> or <u>browse</u></span>
+      </label>
+      <p class="source">Showing <span id="source">…</span></p>
+    </section>
+
+    <div class="notice" id="notice" role="status" hidden></div>
+
+    <main class="workspace">
+      <section class="panel chart-panel" aria-labelledby="output-label">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">What moves</p>
+            <h2 id="output-label">…</h2>
+            <p class="meta"><span id="output-address"></span> · currently <strong id="output-value"></strong></p>
+          </div>
+          <label class="output-select">
+            <span>Output cell</span>
+            <select id="output-select"></select>
+          </label>
+        </div>
+
+        <div class="controls">
+          <label for="pct">Nudge each input by <strong id="pct-value">±20%</strong></label>
+          <input type="range" id="pct" min="5" max="50" step="5" value="20" />
+          <ul class="legend" aria-label="Legend">
+            <li><span class="swatch low"></span>input lowered</li>
+            <li><span class="swatch high"></span>input raised</li>
+          </ul>
+        </div>
+
+        <div class="chart" id="chart"></div>
+        <p class="more" id="more"></p>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </section>
+
+      <section class="panel sheet-panel" aria-label="Workbook">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="formula-bar">
+          <span id="fx-address">fx</span>
+          <code id="fx-formula">Click a cell to see its formula</code>
+        </div>
+        <div class="grid-wrap" id="grid-wrap">
+          <table class="grid" id="grid"></table>
+        </div>
+        <ul class="key">
+          <li><span class="k k-output"></span>output</li>
+          <li><span class="k k-driver"></span>selected input</li>
+          <li><span class="k k-path"></span>formula path</li>
+          <li><span class="k k-input"></span>other inputs</li>
+          <li class="hint">Click any formula cell to analyse it instead.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        One-at-a-time sensitivity: each input is nudged on its own, so effects that only appear when inputs move together are not shown.
+        Built with <a href="https://sheetjs.com">SheetJS</a> and <a href="https://hyperformula.handsontable.com">HyperFormula</a> (GPLv3).
+      </p>
+    </footer>
+
+  </body>
+</html>
